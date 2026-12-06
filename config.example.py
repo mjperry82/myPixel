@@ -87,7 +87,7 @@ REVERSE_CHANCE = 0.5       # how often a reversible random effect is reversed
 red = (0, 255, 0)
 green = (255, 0, 0)
 blue = (0, 0, 255)
-white = (255, 255, 255)
+white = (185, 185, 160)
 yellow = (127, 255, 0)
 orange = (63, 255, 0)
 
