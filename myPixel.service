@@ -1,0 +1,30 @@
+# systemd service for myPixel.
+#
+# Don't copy this file by hand: run  sudo ./install.sh  instead. It fills in
+# the @...@ placeholders for wherever this folder is on the Pi, installs the
+# result as /etc/systemd/system/myPixel.service, and starts it.
+#
+# After editing this file (or after a git pull that changes it), run
+# sudo ./install.sh again.
+
+[Unit]
+Description=myPixel LED effects
+After=local-fs.target
+
+[Service]
+Type=simple
+# Root is needed to drive the LEDs on GPIO18.
+User=root
+WorkingDirectory=@DIR@
+ExecStart=@PYTHON@ @DIR@/myPixel.py
+# Stop with Ctrl+C's signal, so the script turns the LEDs off on the way out
+# (the default stop signal would leave them lit).
+KillSignal=SIGINT
+TimeoutStopSec=5
+Restart=on-failure
+RestartSec=5
+# Show print() output straight away in: journalctl -u myPixel
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

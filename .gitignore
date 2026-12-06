@@ -1,0 +1,6 @@
+# Your own settings - copy config.example.py to config.py and edit that.
+config.py
+
+# Python cache files
+__pycache__/
+*.pyc
